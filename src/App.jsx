@@ -3,8 +3,7 @@ import heroImg from './assets/hero.png'
 import {perfil} from './data/cv.js'
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
-
-import viteLogo from './assets/vite.svg'
+import Portafolio from './components/Portafolio/Portafolio'
 
 
 function App() {
@@ -13,6 +12,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+          <Portafolio />
       </main>
     </>
   )
