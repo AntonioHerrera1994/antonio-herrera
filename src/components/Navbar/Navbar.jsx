@@ -5,7 +5,6 @@ const links = [
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#habilidades', label: 'Habilidades' },
   { href: '#portafolio', label: 'Portafolio' },
-  { href: '#contacto', label: 'Contacto' },
 ]
 
 function Navbar() {

@@ -1,0 +1,116 @@
+.form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+@media (min-width: 900px) {
+  .form__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    align-items: start;
+  }
+}
+
+.form__edu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(76, 215, 246, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, var(--color-primary-soft), var(--color-primary));
+  box-shadow: var(--shadow);
+}
+
+.form__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent-bright);
+}
+
+.form__periodo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-bright);
+}
+
+.form__edu h3 {
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.form__edu p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.form__certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+.form__cert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+@media (hover: hover) {
+  .form__cert:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+}
+
+.form__cert.is-destacada {
+  grid-column: 1 / -1; /* ancho completo */
+  border-color: rgba(12, 98, 124, 0.35);
+  background: linear-gradient(135deg, rgba(76, 215, 246, 0.08), var(--color-surface) 60%);
+}
+
+.form__cert-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.form__emisor {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.form__fecha {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.form__cert h3 {
+  font-size: 1.05rem;
+}
+
+.is-destacada h3 {
+  font-size: 1.3rem;
+}
+
+.form__id {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
