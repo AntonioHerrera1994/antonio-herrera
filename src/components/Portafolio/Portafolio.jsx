@@ -3,6 +3,7 @@ import './Portafolio.css'
 import proyectos from '../../data/proyectos.json'
 import Carrusel from './Carrusel'
 import ResultadosSEO from './ResultadosSEO'
+import Apps from '../Apps/Apps'
 
 const categorias = [
   { id: 'todos', label: 'Todos' },
@@ -17,6 +18,12 @@ const categorias = [
   { id: 'otro', label: 'Otro' },
 ]
 
+const vistas = [
+  { id: 'web', label: 'Páginas web' },
+  { id: 'dev', label: 'Desarrollo' },
+  { id: 'seo', label: 'SEO' },
+]
+
 const vikingdev = proyectos.filter((p) => p.brand === 'vikingdev')
 const snitch = proyectos.filter((p) => p.brand === 'snitch')
 
@@ -28,25 +35,20 @@ function Portafolio() {
     <section id="portafolio" className="section">
       <div className="container">
         <div className="tabs" role="tablist" aria-label="Tipo de portafolio">
-          <button
-            role="tab"
-            aria-selected={vista === 'web'}
-            className={`tabs__btn ${vista === 'web' ? 'is-active' : ''}`}
-            onClick={() => setVista('web')}
-          >
-            Páginas web
-          </button>
-          <button
-            role="tab"
-            aria-selected={vista === 'seo'}
-            className={`tabs__btn ${vista === 'seo' ? 'is-active' : ''}`}
-            onClick={() => setVista('seo')}
-          >
-            SEO
-          </button>
+          {vistas.map((v) => (
+            <button
+              key={v.id}
+              role="tab"
+              aria-selected={vista === v.id}
+              className={`tabs__btn ${vista === v.id ? 'is-active' : ''}`}
+              onClick={() => setVista(v.id)}
+            >
+              {v.label}
+            </button>
+          ))}
         </div>
 
-        {vista === 'web' ? (
+        {vista === 'web' && (
           <>
             <Carrusel
               label="Portafolio VikingDev"
@@ -70,9 +72,10 @@ function Portafolio() {
               onFiltro={setFiltro}
             />
           </>
-        ) : (
-          <ResultadosSEO />
         )}
+
+        {vista === 'dev' && <Apps />}
+        {vista === 'seo' && <ResultadosSEO />}
       </div>
     </section>
   )
